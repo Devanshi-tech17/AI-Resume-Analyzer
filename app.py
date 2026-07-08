@@ -1,4 +1,5 @@
 import streamlit as st
+from utils.parser import extract_text_from_pdf, extract_text_from_docx
 
 # ----------------------------
 # Page Configuration
@@ -38,9 +39,26 @@ uploaded_file = st.file_uploader(
     type=["pdf", "docx"]
 )
 
+
 if uploaded_file is not None:
+
     st.success("✅ Resume uploaded successfully!")
 
-    st.write("**File Name:**", uploaded_file.name)
+    st.write("### File Details")
 
-    st.info("Resume analysis will be available in the next step.")
+    st.write("**Filename:**", uploaded_file.name)
+
+    # Extract Text
+    if uploaded_file.name.endswith(".pdf"):
+        resume_text = extract_text_from_pdf(uploaded_file)
+
+    else:
+        resume_text = extract_text_from_docx(uploaded_file)
+
+    st.subheader("📄 Extracted Resume Text")
+
+    st.text_area(
+        "Resume Content",
+        resume_text,
+        height=350
+    )
